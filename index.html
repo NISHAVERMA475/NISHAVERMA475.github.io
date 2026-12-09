@@ -631,27 +631,55 @@
     var external=document.getElementById('bataBrandExternal');
     var visual=document.getElementById('brandVisual');
     var caption=document.getElementById('brandVisualCaption');
-    var brandDomains={
-      'Bata':'bata.com','Hush Puppies':'hushpuppies.com','Bata Comfit':'bata.com',
-      'North Star':'bata.com','Power':'bata.com','Scholl':'scholl.com',
-      'Bubblegummers':'bata.com','Marie Claire':'marieclaire.com',
-      'Pepsi':'pepsi.com','Lay’s':'lays.com','Kurkure':'kurkure.com',
-      'Mountain Dew':'mountaindew.com','7UP':'7up.com','Sting':'pepsicoindia.co.in',
-      'Slice':'pepsicoindia.co.in','Quaker':'quakeroats.com','Doritos':'doritos.com'
+    var productImages={
+      'Bata':'https://stream.jdmagicbox.com/thumbnail/11988398/11988398_hvkpzojjlyes8zv.jpg',
+      'Hush Puppies':'https://cdn.shopify.com/s/files/1/0513/4185/2862/files/mens-casual_1920x.jpg?v=1665718349',
+      'Bata Comfit':'https://down-id.img.susercontent.com/file/id-11134207-7rbk7-m8vkh8p7b28d26',
+      'North Star':'https://cdn.shopify.com/s/files/1/2287/9679/files/Web_a42eb400-190d-465e-a2fa-486ff2446313.jpg?v=1659940831',
+      'Power':'https://down-id.img.susercontent.com/file/id-11134207-7rasg-m21yn0i7sjtm29',
+      'Scholl':'https://www.shoppingaddict.fr/blogs/media/zalando/scholl-vente-privee.jpg',
+      'Bubblegummers':'https://bata.co.za/cdn/shop/files/BBGAW24-GIRLS.png?v=1729697470&width=1284',
+      'Marie Claire':'https://www.bata.com/dw/image/v2/BCLG_PRD/on/demandware.static/-/Sites-bata-in-master-catalog/default/dw0319fe58/images/large/6718004_8.jpeg?sh=800&sw=800',
+      'Pepsi':'https://invezz-wp-media.lon1.digitaloceanspaces.com/2026/02/20260203_1320_Image-Generation_simple_compose_01kgh7pah3fgytzdke7me59c13.png',
+      'Lay’s':'https://media.potatopro.com/laysrefresh-packrange-1200.jpg?crop=smart&height=743&mode=crop&width=1200',
+      'Kurkure':'https://etimg.etb2bimg.com/thumb/msid-68439239%2Cimgsize-149506%2Cwidth-1200%2Cheight%3D627%2Coverlay-etbrandequity%2Cresizemode-75/marketing/kurkure-to-connect-with-people-through-nukkad-natak.jpg',
+      'Mountain Dew':'https://www.bbassets.com/media/uploads/p/xxl/292398-5_7-mountain-dew-soft-drink.jpg',
+      '7UP':'https://img2.exportersindia.com/product_images/bc-full/2022/7/10201936/u24e35ad78-1658422295_6457395_1629378.jpg',
+      'Sting':'https://cdn.dotpe.in/longtail/item_thumbnails/7804179/rjdQ0bNJ.webp',
+      'Slice':'https://rukminim1.flixcart.com/image/1500/1500/xif0q/drinks-juice/7/e/0/-original-imah32hwfcheggnx.jpeg?q=70',
+      'Quaker':'https://media.malaysianfoodie.com/2021/04/444444.jpg',
+      'Doritos':'https://images-cdn.ubuy.co.in/63acd89571bf24078e1dea82-doritos-flavored-tortilla-chips-variety.jpg'
+    };
+    var brandLinks={
+      'Bata':'https://www.bata.com/in/brands/',
+      'Hush Puppies':'https://www.bata.com/in/brands/hush-puppies/',
+      'Bata Comfit':'https://www.bata.com/in/brands/bata-comfit/',
+      'North Star':'https://www.bata.com/in/brands/north-star/',
+      'Power':'https://www.bata.com/in/brands/power/',
+      'Scholl':'https://www.bata.com/in/brands/scholl/',
+      'Bubblegummers':'https://www.bata.com/in/brands/bubblegummers/',
+      'Marie Claire':'https://www.bata.com/in/brands/marie-claire/',
+      'Pepsi':'https://www.pepsicoindia.co.in/our-brands',
+      'Lay’s':'https://www.pepsicoindia.co.in/our-brands',
+      'Kurkure':'https://www.pepsnacks.com/kurkure',
+      'Mountain Dew':'https://www.pepsicoindia.co.in/our-brands',
+      '7UP':'https://www.pepsicoindia.co.in/our-brands',
+      'Sting':'https://www.pepsicoindia.co.in/our-brands',
+      'Slice':'https://www.pepsicoindia.co.in/our-brands',
+      'Quaker':'https://www.pepsicoindia.co.in/our-brands',
+      'Doritos':'https://www.pepsicoindia.co.in/our-brands'
     };
     function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');}
     document.addEventListener('click',function(event){
       var chip=event.target.closest('.bata-brand-chip, .pepsi-brand-chip');
       if(!chip)return;
       var brand=chip.getAttribute('data-brand');
-      var url=chip.getAttribute('data-url');
-      var domain=brandDomains[brand]||'pepsicoindia.co.in';
-      title.textContent=brand+' — Brand Portfolio';
-      caption.textContent='Explore '+brand+' products and collection';
-      visual.alt=brand+' brand logo';
-      visual.onerror=function(){this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=pepsicoindia.co.in&sz=256';};
-      visual.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=256';
-      external.href=url;
+      title.textContent=brand+' — Product Range';
+      caption.textContent='Representative products from '+brand;
+      visual.alt=brand+' product range';
+      visual.onerror=function(){this.onerror=null;caption.textContent='Product image unavailable. Use the official brand link below.';};
+      visual.src=productImages[brand]||'';
+      external.href=brandLinks[brand]||chip.getAttribute('data-url');
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden','false');
     });
