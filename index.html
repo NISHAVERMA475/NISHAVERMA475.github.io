@@ -113,8 +113,8 @@
 
 
 /* Interactive Bata brand portfolio */
-.bata-brand-chip{border:0;cursor:pointer;font:inherit;transition:transform .2s ease,box-shadow .2s ease}
-.bata-brand-chip:hover,.bata-brand-chip:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(165,29,45,.18);outline:2px solid #a51d2d;outline-offset:2px}
+.bata-brand-chip,.pepsi-brand-chip{border:0;cursor:pointer;font:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.bata-brand-chip:hover,.bata-brand-chip:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(165,29,45,.18);outline:2px solid #a51d2d;outline-offset:2px}\n.pepsi-brand-chip:hover,.pepsi-brand-chip:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,90,156,.18);outline:2px solid #005a9c;outline-offset:2px}
 #bataBrandModal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,20,30,.78);padding:4vh 16px;overflow:auto}
 #bataBrandModal.is-open{display:flex;align-items:center;justify-content:center}
 #bataBrandModal .bata-modal-panel{background:#fff;width:min(960px,100%);height:min(86vh,760px);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
@@ -332,7 +332,7 @@
 					<li>Drive Gemba, 6S, RCA and digital action tracking for continuous improvement.</li>
 					<li>Support production planning through raw-material, PO and production-plan coordination.</li>
 				</ul>
-				<p class="small mb-0"><a href="https://www.bata.com/in/brands/" target="_blank" rel="noopener">Explore Bata India brands</a></p>
+				<p class="small mb-0"><a href="https://www.pepsicoindia.co.in/our-brands/" target="_blank" rel="noopener">Explore Bata India brands</a></p>
 			</div></div>
 			<div class="col-md-6 mb-4"><div class="resume-wrap ftco-animate h-100" style="border-top:4px solid #0065a8;border-radius:10px;">
 				<span class="date">Jul 2022 – Jun 2025</span>
@@ -341,7 +341,7 @@
 				<p class="mt-3">Managed packaging engineering and maintenance performance, focusing on equipment reliability, TPM and productivity.</p>
 				<div class="mb-3"><strong class="d-block mb-2">Selected PepsiCo brands</strong>
 					<div class="d-flex flex-wrap" style="gap:7px">
-						<span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Pepsi</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Lay’s</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Kurkure</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Mountain Dew</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">7UP</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Sting</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Slice</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Quaker</span><span class="badge p-2" style="background:#e7f0fa;color:#005a9c">Doritos</span>
+						<button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Pepsi" data-url="https://www.pepsi.com/">Pepsi</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Lay’s" data-url="https://www.lays.com/">Lay’s</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Kurkure" data-url="https://www.kurkure.com/">Kurkure</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Mountain Dew" data-url="https://www.mountaindew.com/">Mountain Dew</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="7UP" data-url="https://www.7up.com/">7UP</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Sting" data-url="https://www.pepsicoindia.co.in/our-brands">Sting</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Slice" data-url="https://www.pepsicoindia.co.in/our-brands">Slice</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Quaker" data-url="https://www.quakeroats.com/">Quaker</button><button type="button" class="badge p-2 pepsi-brand-chip" data-brand="Doritos" data-url="https://www.doritos.com/">Doritos</button>
 					</div>
 				</div>
 				<ul class="pl-3">
@@ -611,11 +611,11 @@
   <div id="bataBrandModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bataBrandModalTitle">
     <div class="bata-modal-panel">
       <div class="bata-modal-head">
-        <h3 id="bataBrandModalTitle">Bata brand collection</h3>
+        <h3 id="bataBrandModalTitle">Brand products & collections</h3>
         <button type="button" class="bata-modal-close" aria-label="Close">&times;</button>
       </div>
-      <iframe id="bataBrandFrame" title="Bata brand products" loading="lazy"></iframe>
-      <div class="bata-modal-fallback">If the product collection does not load here, <a id="bataBrandExternal" href="https://www.bata.com/in/brands/" target="_blank" rel="noopener">view this brand on Bata’s official website</a>.</div>
+      <iframe id="bataBrandFrame" title="Brand products and collections" loading="lazy"></iframe>
+      <div class="bata-modal-fallback">If the brand page does not load here, <a id="bataBrandExternal" href="https://www.bata.com/in/brands/" target="_blank" rel="noopener">view this brand on the official website</a>.</div>
     </div>
   </div>
   <script>
@@ -625,7 +625,7 @@
     var title=document.getElementById('bataBrandModalTitle');
     var external=document.getElementById('bataBrandExternal');
     function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');frame.src='about:blank';}
-    document.querySelectorAll('.bata-brand-chip').forEach(function(chip){
+    document.querySelectorAll('.bata-brand-chip, .pepsi-brand-chip').forEach(function(chip){
       chip.addEventListener('click',function(){
         var url=this.getAttribute('data-url');
         title.textContent=this.getAttribute('data-brand')+' — Products & Collection';
