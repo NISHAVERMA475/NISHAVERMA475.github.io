@@ -121,8 +121,11 @@
 #bataBrandModal .bata-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #eee}
 #bataBrandModal .bata-modal-head h3{margin:0;font-size:20px;color:#222}
 #bataBrandModal .bata-modal-close{border:0;background:#f3f3f3;border-radius:50%;width:36px;height:36px;font-size:24px;line-height:1;cursor:pointer}
-#bataBrandModal iframe{border:0;width:100%;height:100%;flex:1}
-#bataBrandModal .bata-modal-fallback{padding:10px 20px;text-align:center;font-size:13px;background:#fafafa}
+#bataBrandModal .brand-visual-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;background:#fff}
+#bataBrandModal .brand-visual-wrap img{width:min(240px,55vw);height:190px;object-fit:contain;padding:18px;border:1px solid #eee;border-radius:14px;background:#fff}
+#bataBrandModal .brand-visual-wrap p{margin:0;color:#555;font-size:15px}
+#bataBrandModal .bata-modal-fallback{padding:16px 20px;text-align:center;font-size:14px;background:#fafafa}
+#bataBrandModal .bata-modal-fallback a{display:inline-block;color:#005a9c;font-weight:600}
 
 </style>
 
@@ -614,26 +617,43 @@
         <h3 id="bataBrandModalTitle">Brand products & collections</h3>
         <button type="button" class="bata-modal-close" aria-label="Close">&times;</button>
       </div>
-      <iframe id="bataBrandFrame" title="Brand products and collections" loading="lazy"></iframe>
-      <div class="bata-modal-fallback">If the brand page does not load here, <a id="bataBrandExternal" href="https://www.bata.com/in/brands/" target="_blank" rel="noopener">view this brand on the official website</a>.</div>
+      <div class="brand-visual-wrap">
+        <img id="brandVisual" src="https://www.google.com/s2/favicons?domain=pepsi.com&amp;sz=256" alt="Brand logo" />
+        <p id="brandVisualCaption">Brand portfolio</p>
+      </div>
+      <div class="bata-modal-fallback"><a id="bataBrandExternal" href="https://www.pepsicoindia.co.in/our-brands" target="_blank" rel="noopener">Explore products on the official website</a></div>
     </div>
   </div>
   <script>
   (function(){
     var modal=document.getElementById('bataBrandModal');
-    var frame=document.getElementById('bataBrandFrame');
     var title=document.getElementById('bataBrandModalTitle');
     var external=document.getElementById('bataBrandExternal');
-    function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');frame.src='about:blank';}
-    document.querySelectorAll('.bata-brand-chip, .pepsi-brand-chip').forEach(function(chip){
-      chip.addEventListener('click',function(){
-        var url=this.getAttribute('data-url');
-        title.textContent=this.getAttribute('data-brand')+' — Products & Collection';
-        frame.src=url;
-        external.href=url;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden','false');
-      });
+    var visual=document.getElementById('brandVisual');
+    var caption=document.getElementById('brandVisualCaption');
+    var brandDomains={
+      'Bata':'bata.com','Hush Puppies':'hushpuppies.com','Bata Comfit':'bata.com',
+      'North Star':'bata.com','Power':'bata.com','Scholl':'scholl.com',
+      'Bubblegummers':'bata.com','Marie Claire':'marieclaire.com',
+      'Pepsi':'pepsi.com','Lay’s':'lays.com','Kurkure':'kurkure.com',
+      'Mountain Dew':'mountaindew.com','7UP':'7up.com','Sting':'pepsicoindia.co.in',
+      'Slice':'pepsicoindia.co.in','Quaker':'quakeroats.com','Doritos':'doritos.com'
+    };
+    function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');}
+    document.addEventListener('click',function(event){
+      var chip=event.target.closest('.bata-brand-chip, .pepsi-brand-chip');
+      if(!chip)return;
+      var brand=chip.getAttribute('data-brand');
+      var url=chip.getAttribute('data-url');
+      var domain=brandDomains[brand]||'pepsicoindia.co.in';
+      title.textContent=brand+' — Brand Portfolio';
+      caption.textContent='Explore '+brand+' products and collection';
+      visual.alt=brand+' brand logo';
+      visual.onerror=function(){this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=pepsicoindia.co.in&sz=256';};
+      visual.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=256';
+      external.href=url;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden','false');
     });
     modal.querySelector('.bata-modal-close').addEventListener('click',closeModal);
     modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
