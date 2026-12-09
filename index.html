@@ -111,6 +111,19 @@
 }
 
 
+
+/* Interactive Bata brand portfolio */
+.bata-brand-chip{border:0;cursor:pointer;font:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.bata-brand-chip:hover,.bata-brand-chip:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(165,29,45,.18);outline:2px solid #a51d2d;outline-offset:2px}
+#bataBrandModal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,20,30,.78);padding:4vh 16px;overflow:auto}
+#bataBrandModal.is-open{display:flex;align-items:center;justify-content:center}
+#bataBrandModal .bata-modal-panel{background:#fff;width:min(960px,100%);height:min(86vh,760px);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
+#bataBrandModal .bata-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #eee}
+#bataBrandModal .bata-modal-head h3{margin:0;font-size:20px;color:#222}
+#bataBrandModal .bata-modal-close{border:0;background:#f3f3f3;border-radius:50%;width:36px;height:36px;font-size:24px;line-height:1;cursor:pointer}
+#bataBrandModal iframe{border:0;width:100%;height:100%;flex:1}
+#bataBrandModal .bata-modal-fallback{padding:10px 20px;text-align:center;font-size:13px;background:#fafafa}
+
 </style>
 
 
@@ -309,7 +322,7 @@
 				<p class="mt-3">Driving operational excellence across manufacturing and supply chain through KPI governance, analytics and continuous improvement.</p>
 				<div class="mb-3"><strong class="d-block mb-2">Bata brand portfolio</strong>
 					<div class="d-flex flex-wrap" style="gap:7px">
-						<span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Bata</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Hush Puppies</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Bata Comfit</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">North Star</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Power</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Scholl</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Bubblegummers</span><span class="badge p-2" style="background:#f9e8e8;color:#a51d2d">Marie Claire</span>
+						<button type="button" class="badge p-2 bata-brand-chip" data-brand="Bata" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=BATA&amp;start=0">Bata</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Hush Puppies" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=HUSH+PUPPIES&amp;start=0">Hush Puppies</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Bata Comfit" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=BATA+COMFIT&amp;start=0">Bata Comfit</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="North Star" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=NORTH+STAR&amp;start=0">North Star</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Power" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=POWER&amp;start=0">Power</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Scholl" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=SCHOLL&amp;start=0">Scholl</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Bubblegummers" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=BUBBLEGUMMERS&amp;start=0">Bubblegummers</button><button type="button" class="badge p-2 bata-brand-chip" data-brand="Marie Claire" data-url="https://www.bata.com/in/men/brands/?prefn1=brand&amp;prefv1=MARIE+CLAIRE&amp;start=0">Marie Claire</button>
 					</div>
 				</div>
 				<ul class="pl-3">
@@ -594,5 +607,39 @@
   
   <script src="js/main.js"></script>
     
+
+  <div id="bataBrandModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bataBrandModalTitle">
+    <div class="bata-modal-panel">
+      <div class="bata-modal-head">
+        <h3 id="bataBrandModalTitle">Bata brand collection</h3>
+        <button type="button" class="bata-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <iframe id="bataBrandFrame" title="Bata brand products" loading="lazy"></iframe>
+      <div class="bata-modal-fallback">If the product collection does not load here, <a id="bataBrandExternal" href="https://www.bata.com/in/brands/" target="_blank" rel="noopener">view this brand on Bata’s official website</a>.</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('bataBrandModal');
+    var frame=document.getElementById('bataBrandFrame');
+    var title=document.getElementById('bataBrandModalTitle');
+    var external=document.getElementById('bataBrandExternal');
+    function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');frame.src='about:blank';}
+    document.querySelectorAll('.bata-brand-chip').forEach(function(chip){
+      chip.addEventListener('click',function(){
+        var url=this.getAttribute('data-url');
+        title.textContent=this.getAttribute('data-brand')+' — Products & Collection';
+        frame.src=url;
+        external.href=url;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    modal.querySelector('.bata-modal-close').addEventListener('click',closeModal);
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
+  })();
+  </script>
+
   </body>
 </html>
